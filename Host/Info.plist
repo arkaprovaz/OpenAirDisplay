@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>CFBundleName</key><string>OpenAirDisplay</string>
+    <key>CFBundleDisplayName</key><string>OpenAirDisplay</string>
+    <key>CFBundleExecutable</key><string>OpenAirDisplay</string>
+    <key>CFBundleIdentifier</key><string>local.openairdisplay.mac</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleIconFile</key><string>Display.icns</string>
+    <key>CFBundleVersion</key><string>7</string>
+    <key>CFBundleShortVersionString</key><string>0.4</string>
+    <key>LSMinimumSystemVersion</key><string>15.0</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSBonjourServices</key><array><string>_oairdisplay._tcp</string></array>
+    <key>NSLocalNetworkUsageDescription</key><string>Find nearby OpenAirDisplay hosts and connect displays over Wi-Fi or Thunderbolt.</string>
+    <key>NSScreenCaptureUsageDescription</key><string>OpenAirDisplay sends each new virtual display only to its paired computer.</string>
+</dict></plist>

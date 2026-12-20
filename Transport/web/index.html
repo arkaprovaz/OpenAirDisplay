@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>OpenAirDisplay</title>
+  <link rel="stylesheet" href="/view.css">
+  <script defer src="/view.js"></script>
+</head>
+<body>
+  <main id="pair">
+    <div class="column">
+      <svg class="devices" viewBox="0 0 140 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="5" width="48" height="33" rx="5"/>
+        <path d="M28 38v8m-10 0h20"/>
+        <g fill="currentColor" stroke="none"><circle cx="62" cy="24" r="1.8"/><circle cx="70" cy="24" r="1.8"/><circle cx="78" cy="24" r="1.8"/></g>
+        <path d="M91 38V13a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v25M87 38h52l-2 3a5 5 0 0 1-4 2H93a5 5 0 0 1-4-2z"/>
+      </svg>
+      <h1>OpenAirDisplay</h1>
+      <p id="intro" class="intro">Use this browser as an extra display.<br>Enter the code shown on the host Mac.</p>
+      <form id="form" novalidate autocomplete="off">
+        <label for="code">Pairing code</label>
+        <input id="code" type="text" dir="ltr" autocomplete="off" inputmode="numeric" spellcheck="false" aria-describedby="message" required autofocus>
+        <p id="message" role="status" aria-live="polite"></p>
+        <button id="join" class="primary" type="submit">Connect</button>
+      </form>
+      <section id="approval" hidden>
+        <h2>Waiting for host approval</h2>
+        <p role="status">Check that this number matches the request on the host Mac.</p>
+        <strong id="match" aria-live="polite"></strong>
+        <button type="button" id="cancel">Cancel Request</button>
+      </section>
+      <p class="note">Pair only on a trusted network. The code travels over HTTP.</p>
+    </div>
+  </main>
+  <main id="viewer" hidden>
+    <header>
+      <div class="identity">
+        <strong id="name"></strong>
+        <span id="rate"></span>
+        <span id="timing" title="Average browser processing per frame. End-to-end latency also includes capture, encoding, network and presentation."></span>
+      </div>
+      <div class="actions">
+        <button id="leave">Disconnect</button>
+        <button id="full" class="primary">Full Screen</button>
+      </div>
+    </header>
+    <p id="hint" role="status"></p>
+    <div id="stage"><video id="video" muted autoplay playsinline disablepictureinpicture aria-label="Extended desktop"></video></div>
+  </main>
+</body>
+</html>
