@@ -91,6 +91,14 @@ The [build 7 release](https://github.com/arkaprovaz/OpenAirDisplay/releases/tag/
 
 Keep the [release notes](RELEASE_NOTES.md) and exact checksum together. Keep the site in `docs/` and these records in `Documentation/`. No project license has been selected.
 
+## Product website
+
+The [public site](https://arkaprovaz.github.io/OpenAirDisplay/) uses GitHub Pages with HTTPS, publishing `main` → `/docs` at the default project URL. The [entry page](../docs/index.html) uses relative paths. [Site styles](../docs/site.css), [demo styles](../docs/demo.css), [navigation and guide controls](../docs/site.js) and [local assets](../docs/assets/) ship directly with no build step. Keep `.nojekyll` in place. The website contains no analytics, third-party assets or live pairing service. Pairing still takes place on the host Mac via the separate [receiver](../Transport/web/).
+
+The interactive desk uses an original landscape and a sample Notes window. The [setup guide](https://arkaprovaz.github.io/OpenAirDisplay/#setup) uses local copies in both appearances. The illustrated receiver choice comes from the [approved D archive](../Design/Approved/README.md). Host, permission, passcode and connected views use [build 7 fixtures](../Tests/Views.swift) 3, 4, 2 and 6 with fictional data. The browser view shows the bundled page before pairing. The host has three remote slots. Keep the earlier two-slot designs in the archive. The install illustration shows how to drag the app into Applications. Finder controls the layout.
+
+For future releases, check the [latest DMG](https://github.com/arkaprovaz/OpenAirDisplay/releases/latest/download/OpenAirDisplay.dmg) against the published digest before updating version links, compatibility, signing and test claims. Review every file under `docs/` before publishing. The project records and README images in `Documentation/` are visible in the public repository but outside the site. Keep local captures, development tools, credentials and binaries out of Pages.
+
 ## Approved direction and open decisions
 
 **Mac first.** One installable app opens as a receiver. Allow direct host IP entry and **Continue**, or one click on a discovered nearby host. Show the approved, initially empty, eight-digit passcode screen next, with Back and Connect. Hosts can use Wi-Fi or Thunderbolt. Keep manual entry available if discovery is unavailable. Hosting must be obvious on the first screen. Selecting a role should lead to host setup before starting a listener or asking for recording access.
