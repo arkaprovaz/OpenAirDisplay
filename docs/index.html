@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Turn a nearby Mac or Windows laptop into an extra screen for your Mac. Download OpenAirDisplay and follow the illustrated setup guide.">
+  <title>OpenAirDisplay — Extend your Mac to another laptop</title>
+  <link rel="canonical" href="https://arkaprovaz.github.io/OpenAirDisplay/">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol viewBox="0 0 24 24" id="download"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol viewBox="0 0 24 24" id="out"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol viewBox="0 0 24 24" id="chevron"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol viewBox="0 0 24 24" id="wifi"><path d="M2 8q10-9 20 0M5.5 11.5q6.5-6 13 0m-9.8 3.6q3.3-3.1 6.6 0"/><circle fill="currentColor" stroke="none" cx="12" cy="18.6" r="1.55"/></symbol>
+    <symbol viewBox="0 0 24 24" id="zoom"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol viewBox="0 0 24 24" id="move"><path d="M3 8h18l-4-4m4 12H3l4 4"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav aria-label="Main">
+      <a href="#top" class="brand"><img src="assets/icon.svg" width="36" height="36" alt="">OpenAirDisplay</a>
+      <button type="button" class="menu" aria-label="Menu" aria-controls="links" aria-expanded="false" title="Menu" hidden>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
+      </button>
+      <div id="links">
+        <a href="#how">How it works</a>
+        <a href="#setup">Setup guide</a>
+        <a href="#faq">FAQ</a>
+        <a class="github" href="https://github.com/arkaprovaz/OpenAirDisplay">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap">
+        <h1 id="title">Give your Mac <span>more room.</span></h1>
+        <p class="lead">Turn a nearby Mac or Windows laptop into an extra&nbsp;display. Add up to three independent screens over Wi-Fi.</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/arkaprovaz/OpenAirDisplay/releases/latest/download/OpenAirDisplay.dmg"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
+          <a class="secondary" href="#setup">Setup guide <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></a>
+        </div>
+        <p class="compat">Apple silicon <span>·</span> macOS 15 or later <span>·</span> <a href="https://github.com/arkaprovaz/OpenAirDisplay/releases/tag/v0.4-build7">v0.4, build 7</a></p>
+      </div>
+      <figure id="how" class="demo" aria-label="Interactive example of an extended desktop">
+        <div class="desk" aria-hidden="true">
+          <div class="laptop host">
+            <div class="lid">
+              <div class="desktop">
+                <div class="bar"><b>OpenAirDisplay</b>　 File　 Edit　 Window　 Help<span>Mon 9:41 AM</span></div>
+                <div class="window">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="assets/connected-dark.webp">
+                    <img src="assets/connected-light.webp" alt="" width="1040" height="1048" fetchpriority="high">
+                  </picture>
+                </div>
+                <img class="dock" src="assets/dock.svg" alt="">
+              </div>
+            </div>
+            <div class="base"></div>
+          </div>
+          <div class="signal"><svg class="icon"><use href="#wifi"/></svg></div>
+          <div class="laptop display">
+            <div class="lid">
+              <div class="desktop">
+                <div class="bar"><b>Notes</b>　 File　 Edit　 View　 Window　 Help<span>Mon 9:41 AM</span></div>
+              </div>
+            </div>
+            <div class="base"></div>
+          </div>
+          <div class="note">
+            <img src="assets/note.svg" width="400" height="329" alt="">
+            <svg viewBox="0 0 26 34"><path d="M3 2v26l6-6 5 10 5-3-5-10 9-1Z" fill="#111" stroke="#fff" stroke-linejoin="round" stroke-width="2"/></svg>
+          </div>
+        </div>
+        <figcaption>
+          <span>Host Mac</span>
+          <span>Extended display</span>
+          <button type="button" id="move-note" hidden><svg aria-hidden="true" class="icon"><use href="#move"/></svg>Move Window</button>
+          <span class="sr-only" role="status">The Mac runs OpenAirDisplay. A Notes window is on the extended display.</span>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="explain wrap" aria-labelledby="explain-title">
+      <h2 id="explain-title">One Mac runs it all.</h2>
+      <p class="lead">Write on your Mac and keep reference material open on the laptop beside it. Drag a window across the edge and keep typing with the same keyboard.</p>
+      <div class="roles">
+        <div>
+          <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4.5" y="5" width="23" height="18" rx="2.5"/><path d="M2 26h28M12 18l8-8m-6 0h6v6"/></svg>
+          <h3>The host creates the screen</h3>
+          <p>Install OpenAirDisplay on the Mac you work on. The app adds a virtual display to macOS and streams that desktop and its pointer. This gives you extra space instead of mirroring your main screen.</p>
+        </div>
+        <div>
+          <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="18" rx="2.5"/><path d="M16 23v5m-6 0h12"/></svg>
+          <h3>The receiver shows it</h3>
+          <p>Use the same app on a second compatible Mac, or open Chrome or Edge on a Mac or Windows laptop. A browser can show the display without installing anything or signing in.</p>
+        </div>
+      </div>
+    </section>
+    <section id="setup" aria-labelledby="guide-title">
+      <div class="wrap">
+        <h2 id="guide-title">Set up your first display.</h2>
+        <p class="intro">Start with both computers awake on the same trusted private Wi-Fi. Pairing uses unencrypted HTTP, so avoid public networks.</p>
+        <ol class="steps">
+          <li id="install">
+            <h3>Install on your main Mac</h3>
+            <div class="instructions">
+              <p>On a Mac with Apple silicon and macOS 15 or later, <a href="https://github.com/arkaprovaz/OpenAirDisplay/releases/latest/download/OpenAirDisplay.dmg">download OpenAirDisplay.dmg</a> from GitHub.</p>
+              <p>Open the disk image. Drag <strong>OpenAirDisplay.app</strong> to <strong>Applications</strong>. When the copy finishes, eject the disk image in Finder and open the app from Applications.</p>
+              <p>Build 7 is signed locally (ad hoc) without Apple notarization. If macOS blocks it, <a href="#safety">review the first-launch guidance</a>.</p>
+              <figure>
+                <div class="install-art" role="img" aria-label="Drag OpenAirDisplay into the Applications folder.">
+                  <div class="finder">
+                    <div class="titlebar">OpenAirDisplay</div>
+                    <div class="drag">
+                      <div><img src="assets/icon.svg" width="80" height="80" alt="">OpenAirDisplay</div>
+                      <svg viewBox="0 0 64 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 14h45" stroke-dasharray="1 9"/><path d="M48 4l10 10-10 10"/>
+                      </svg>
+                      <div>
+                        <svg viewBox="0 0 110 100" aria-hidden="true">
+                          <defs>
+                            <linearGradient id="folder" x1="0" y1="0" x2="0" y2="1">
+                              <stop stop-color="#9de4ff"/><stop offset="1" stop-color="#48aff2"/>
+                            </linearGradient>
+                          </defs>
+                          <path fill="#268cd5" d="M4 84V14q0-7 8-7h22q4 0 8 4l6 6h50q8 0 8 8v59Z"/>
+                          <rect x="8" y="20" width="94" height="35" rx="6" fill="#e0f4ff"/>
+                          <rect x="2" y="25" width="106" height="68" rx="8" fill="url(#folder)" stroke="#2585be" stroke-opacity=".25"/>
+                          <g fill="none" stroke="#2681bc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M49 39l23 38m-11-38L38 77M30 66h50"/>
+                          </g>
+                        </svg>
+                        Applications
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption>Installation illustration. Finder may arrange the icons differently.</figcaption>
+              </figure>
+            </div>
+          </li>
+          <li id="host">
+            <h3>Start hosting</h3>
+            <div class="instructions">
+              <p>The app opens in <strong>Use as Display</strong>. On the Mac with the windows you want to move, choose <strong>Host on This Mac</strong>. Keep Wi-Fi selected.</p>
+              <p>Want to review each connection? Turn on <strong>Settings → Require My Approval</strong> first. It’s off by default, so anyone on the selected network with the current code can join.</p>
+              <p>Choose <strong>Start Hosting</strong>. Selecting the role alone won’t start a session.</p>
+              <figure>
+                <picture class="fixture">
+                  <source media="(prefers-color-scheme: dark)" srcset="assets/host-dark.webp">
+                  <img loading="lazy" src="assets/host-light.webp" width="1040" height="1048" alt="Host on This Mac selected on the right, with Wi-Fi selected and Start Hosting below.">
+                </picture>
+                <figcaption>Build 7 host setup. Start with Wi-Fi to connect without a cable.</figcaption>
+              </figure>
+            </div>
+          </li>
+          <li id="permissions">
+            <h3>Allow the connection</h3>
+            <div class="instructions">
+              <p>Allow <strong>Local Network</strong> when asked on either Mac so the computers can find and reach each other. On the host, allow incoming connections for this app if prompted.</p>
+              <p><strong>Host only</strong> — In System Settings → Privacy &amp; Security → <strong>Screen &amp; System Audio Recording</strong>, enable OpenAirDisplay. It needs to capture the new desktop to send video. No audio is sent.</p>
+              <p>Quit and reopen the app, then start hosting again. Notifications are optional, for alerts when a display joins.</p>
+              <p><a href="#missing">Can’t find the app in the list?</a></p>
+              <figure>
+                <picture class="fixture">
+                  <source media="(prefers-color-scheme: dark)" srcset="assets/permission-dark.webp">
+                  <img loading="lazy" src="assets/permission-light.webp" width="1040" height="1048" alt="Recording access reminder with Open Settings, Copy App Path and Show in Finder below the connection choices.">
+                </picture>
+                <figcaption>Build 7 host controls when macOS needs recording access.</figcaption>
+              </figure>
+            </div>
+          </li>
+          <li id="receiver">
+            <h3>Connect the other laptop</h3>
+            <div class="instructions">
+              <p>Keep the host running. On the other laptop, use the Mac app or a browser. Either way, you can skip recording permission.</p>
+              <div class="choice" role="group" aria-label="Receiver instructions" hidden>
+                <button type="button" aria-pressed="true" aria-controls="native">Mac app</button>
+                <button type="button" aria-pressed="false" aria-controls="web">Browser</button>
+              </div>
+              <div id="native">
+                <p><strong>On a compatible Mac</strong>, install the same app. Choose <strong>Use as Display</strong> and select the matching entry under <strong>Nearby Hosts</strong>.</p>
+                <p>If it doesn’t appear, enter the numeric IP from the host, or paste the full host address. Choose <strong>Continue</strong>.</p>
+                <figure>
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="assets/receiver-dark.webp">
+                    <img loading="lazy" src="assets/receiver-light.webp" width="1312" height="1256" alt="Use as Display selected with a Host IP Address field and a list of nearby hosts.">
+                  </picture>
+                  <figcaption>Earlier design illustration with fictional devices. Use the address shown on your host.</figcaption>
+                </figure>
+              </div>
+              <div id="web">
+                <p><strong>On Windows or Mac</strong>, open a current Chrome or Edge window. You can skip installing the app on this laptop.</p>
+                <p>Type the full <strong>Host address</strong> shown on your Mac into the address bar, including <code>http://</code> and <code>:8787</code>. Press Enter. The pairing page comes from your Mac.</p>
+                <figure>
+                  <picture class="fixture">
+                    <source media="(prefers-color-scheme: dark)" srcset="assets/browser-dark.png">
+                    <img loading="lazy" src="assets/browser-light.png" width="1040" height="1048" alt="Browser pairing page with an empty Pairing code field and Connect button.">
+                  </picture>
+                  <figcaption>Build 7 browser receiver. Enter the code only on your host’s local page.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </li>
+          <li id="pair">
+            <h3>Enter the eight-digit code</h3>
+            <div class="instructions">
+              <p>Find the passcode on the host. Type or paste all eight digits on the receiver, then choose <strong>Connect</strong>.</p>
+              <p>If approval is on, compare the four-digit number on both screens. Choose <strong>Allow</strong> on the host only if they match and you recognize the device. Otherwise, choose <strong>Deny</strong>.</p>
+              <p>Each correct submission changes the code. Use a fresh one for each new screen or retry.</p>
+              <figure>
+                <picture class="fixture">
+                  <source media="(prefers-color-scheme: dark)" srcset="assets/passcode-dark.webp">
+                  <img loading="lazy" src="assets/passcode-light.webp" width="1040" height="1048" alt="The Mac receiver’s Enter Passcode screen has two groups of four spaces above Connect.">
+                </picture>
+                <figcaption>Build 7 Mac receiver with a sample host. The browser uses one field for all eight digits.</figcaption>
+              </figure>
+            </div>
+          </li>
+          <li id="arrange">
+            <h3>Arrange your screens</h3>
+            <div class="instructions">
+              <p>Choose <strong>Full Screen</strong> on the receiver so the picture fits. In a browser, you can also double-click the video.</p>
+              <p>On the host, select <strong>Arrange Displays…</strong> to open <a href="https://support.apple.com/guide/mac-help/mh40768/mac">Displays settings</a>. Set Open Air 1 to extend the desktop. In Arrange, drag its rectangle to match the laptop’s position on your desk.</p>
+              <p>Try dragging a non-sensitive window across that edge with the host’s pointer. Repeat the connection and pairing steps for Open Air 2 and 3.</p>
+              <figure>
+                <picture class="fixture">
+                  <source media="(prefers-color-scheme: dark)" srcset="assets/connected-dark.webp">
+                  <img loading="lazy" src="assets/connected-light.webp" width="1040" height="1048" alt="Host controls showing Arrange Displays, one connected display and two available slots.">
+                </picture>
+                <figcaption>Build 7 with one simulated connection. Addresses are examples and the passcode is masked.</figcaption>
+              </figure>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="help wrap" id="faq" aria-labelledby="help-title">
+      <h2 id="help-title">Questions and fixes.</h2>
+      <h3>Installing and connecting</h3>
+      <details id="safety">
+        <summary>What if macOS blocks the app?</summary>
+        <p>Build 7 is a prototype. Its app has a local ad hoc signature, and the disk image is unsigned. There’s no Developer ID signature or Apple notarization. Gatekeeper may block the first launch.</p>
+        <p>Check that the DMG came from the <a href="https://github.com/arkaprovaz/OpenAirDisplay/releases/tag/v0.4-build7">build 7 release</a> and compare its SHA-256 with the release notes. If unsure, leave it closed. Never open an app flagged as damaged or malicious.</p>
+        <p>Only if you’re confident in the source and file, follow <a href="https://support.apple.com/en-us/102445">Apple’s guidance for downloaded apps</a>. After a blocked attempt, an app-specific <strong>Open Anyway</strong> option may appear in System Settings → Privacy &amp; Security. Keep system protections enabled. A receiver can use the <a href="#web">browser option</a> instead.</p>
+      </details>
+      <details id="missing">
+        <summary>OpenAirDisplay is missing from Screen Recording</summary>
+        <p>Start hosting once from the installed copy. Choose <strong>Copy App Path</strong>, then <strong>Open Settings…</strong> in the app. Find <a href="https://support.apple.com/guide/mac-help/mchld6aa7d23/mac">Screen &amp; System Audio Recording</a> under Privacy &amp; Security.</p>
+        <p>Click <strong>+</strong> in the screen recording list. Press <strong>Shift-Command-G</strong>, paste the path, press Return and choose <strong>Open</strong>. Enable the new entry. Quit and reopen OpenAirDisplay, then start hosting again.</p>
+      </details>
+      <details id="network">
+        <summary>The host doesn’t appear or the page won’t load</summary>
+        <p>Make sure the Mac is awake and shows <strong>Hosting on Wi-Fi</strong>. Put both computers on the same private network and check Local Network access in Privacy &amp; Security. Guest Wi-Fi and some VPNs prevent nearby devices from reaching each other.</p>
+        <p>Use the current address from the host. Try manual entry in the Mac app. In a browser, include <code>http://</code> and the port <code>:8787</code>. Allow incoming connections for OpenAirDisplay if prompted and keep the firewall enabled.</p>
+      </details>
+      <details>
+        <summary>The code didn’t work</summary>
+        <p>Check the host for a fresh code, even after a canceled or failed connection. If pairing pauses after repeated mistakes, wait 30 seconds and try the new code. If all three slots are in use, disconnect one display before adding another.</p>
+      </details>
+      <details>
+        <summary>The picture is missing, blurry or slow</summary>
+        <p>Check the host’s <a href="#permissions">recording permission</a> and make sure each display is extended. A browser needs to allow WebRTC video over a local HTTP page and a direct UDP connection. Try a current Chrome or Edge window.</p>
+        <p>Set browser zoom to 100% and choose <strong>Full Screen</strong> again. Try moving closer to the same 5 GHz or 6 GHz access point. A busy network, more displays and higher resolutions can all affect playback.</p>
+      </details>
+      <h3>Using your displays</h3>
+      <details id="controls">
+        <summary>How do I keep hosting with the window out of the way?</summary>
+        <p>Use the yellow minimize button or <strong>Command-M</strong> while hosting or receiving. The controls move to the displays icon in the menu bar. Hosting continues even with no displays connected.</p>
+        <p>On a local, non-mirrored host screen, open that menu to copy the address, see the next available code or manage displays. Choose <strong>Show OpenAirDisplay</strong> to bring back the window.</p>
+      </details>
+      <details id="stop">
+        <summary>How do I disconnect one screen or stop everything?</summary>
+        <p>On the receiver, press <strong>Esc</strong> to leave full screen. Choose <strong>Leave</strong> in the Mac viewer or <strong>Disconnect</strong> in the browser.</p>
+        <p>On the host, choose <strong>Disconnect</strong> beside the right display in the window or menu. Confirm with <strong>Yes</strong> to end only that session. The default <strong>No</strong> keeps it running.</p>
+        <p>To end all sessions, choose <strong>Stop Hosting</strong> and confirm. Windows may move back to the Mac. Locking the host, putting it to sleep or losing the selected connection also ends streaming.</p>
+      </details>
+      <details id="wired">
+        <summary>Can I use a Thunderbolt cable?</summary>
+        <p>Wi-Fi is the default. For a wired connection, both computers need compatible Thunderbolt networking and a Thunderbolt data cable. A USB-C plug alone doesn’t guarantee support. Windows requires a compatible networking adapter and driver. Physical cable compatibility remains unverified.</p>
+        <p>On the Macs, check <strong>System Settings → Network → Thunderbolt Bridge</strong>. Wait for both ends to have compatible IPv4 addresses on the same subnet, separate from Wi-Fi. Select <strong>Use Thunderbolt</strong> on the host when available.</p>
+        <p>All displays use the same connection. Switching during a session disconnects them after you confirm <strong>Switch Connection</strong>. Rejoin with the new address and fresh codes. You can leave Wi-Fi on for internet access. Choose <strong>Use Wi-Fi</strong> to switch back.</p>
+      </details>
+      <details id="privacy">
+        <summary>Who can see or control my screen?</summary>
+        <p>The host keeps keyboard and pointer control. A receiver can see and record anything on its own extended desktop, including notifications or windows moved there. OpenAirDisplay sends video and the host pointer only. It doesn’t send audio or accept remote input.</p>
+        <p>Use only trusted devices and a trusted local network. WebRTC encrypts the video, but pairing and connection setup use plain HTTP. Someone on the network could read a code or tamper with the connection. Never expose the host to the internet.</p>
+      </details>
+      <details id="limits">
+        <summary>What’s been tested in build 7?</summary>
+        <p>The app requires Apple silicon and macOS 15 or later. Windows can receive in a browser. There’s no native Windows app or Windows host. The Mac uses a private virtual display interface that may change with macOS updates.</p>
+        <p>Three simultaneous streams were tested with generated video on one Mac. Full desktop capture in this build, transfers to another Mac, physical Windows receivers and wired connections still need hands-on testing. Performance depends on your devices and network.</p>
+        <p><a href="https://github.com/arkaprovaz/OpenAirDisplay/blob/v0.4-build7/VERIFICATION.md">Read the test results</a></p>
+      </details>
+    </section>
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <img src="assets/icon.svg" alt="" width="72" height="72">
+        <h2 id="closing-title">Get OpenAirDisplay.</h2>
+        <p>For Apple silicon Macs running macOS 15 or later.</p>
+        <a class="primary" href="https://github.com/arkaprovaz/OpenAirDisplay/releases/latest/download/OpenAirDisplay.dmg"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
+        <p class="compat">Ad hoc signed · No Apple notarization · <a href="#safety">First launch</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="#top">Back to top ↑</a>
+    <a href="#setup">Setup guide</a>
+    <a href="https://github.com/arkaprovaz/OpenAirDisplay/releases/tag/v0.4-build7">Release notes</a>
+    <a href="https://github.com/arkaprovaz/OpenAirDisplay">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+  </footer>
+  <dialog aria-label="Enlarged setup image">
+    <form method="dialog">
+      <button class="close" type="submit" aria-label="Close image" title="Close image" autofocus>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
+      </button>
+    </form>
+    <img src="assets/icon.svg" alt="">
+  </dialog>
+</body>
+</html>

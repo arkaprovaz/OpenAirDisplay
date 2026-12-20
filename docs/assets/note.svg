@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 329" font-family="system-ui,sans-serif" fill="#282727">
+  <defs>
+    <linearGradient id="sky" x1=".5" y1="0" x2=".5" y2="1">
+      <stop stop-color="#f49a70"/><stop offset="1" stop-color="#ffe195"/>
+    </linearGradient>
+    <clipPath id="cover"><rect x="30" y="106" width="340" height="94" rx="9"/></clipPath>
+  </defs>
+  <rect width="400" height="329" rx="18" fill="#fff"/>
+  <circle cx="23" cy="23" r="5.8" fill="#ff605c"/><circle cx="43" cy="23" r="5.8" fill="#ffbc44"/><circle cx="63" cy="23" r="5.8" fill="#29c841"/>
+  <text x="200" y="29" font-size="16" font-weight="600" text-anchor="middle">Notes</text>
+  <g fill="none" stroke="#858482" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M316 21h-5v12h16V21h-4m-4 4V12m-4 4 4-4 4 4"/>
+    <circle cx="366" cy="23" r="10"/><path stroke-width="2.6" d="M361 23h.1m5 0h.1m5 0h.1"/>
+  </g>
+  <path stroke="#ddd" d="M0 46h400"/>
+  <text x="30" y="88" font-size="28" font-weight="720" letter-spacing="-.9">Weekend in the Alps</text>
+  <g clip-path="url(#cover)">
+    <path fill="url(#sky)" d="M20 100h360v110H20z"/>
+    <circle fill="#fff6cc" cx="254" cy="143" r="23"/>
+    <path fill="#e47956" d="m30 139 50-20 38 35 45-18 18 12 23-16 34 29 31-7 45-30 64 39v40H30z"/>
+    <path fill="#ac5262" d="m30 161 80-37 64 37 28-11 42 24 36-7 38-23 22 8 32-14v65H30z"/>
+    <path fill="#e5b2aa" d="m82 137 28-13 27 15-20-5 7 6-19-9z"/>
+    <path fill="#443a68" d="m20 137 62 10 89 30 58 10 65-10 76-37v75H20z"/>
+    <path fill="#182d4e" d="m12 150 85 14 85 27 98 5 102-37v54H12z"/>
+    <path fill="#ffbd82" d="m195 181 92 4-47 2 17 3-37 8 43 4h-79l59-12-12-3 20-2z"/>
+  </g>
+  <g font-size="18" font-weight="450">
+    <text x="62" y="234">Book the train</text>
+    <text x="62" y="266">Pack the camera</text>
+    <text x="62" y="298">Plan the lake walk</text>
+  </g>
+  <g stroke-width="1.8" stroke="#c8c8c8" fill="none">
+    <circle cx="40" cy="228" r="9" fill="#f4af16" stroke="#f4af16"/>
+    <path d="m35 228 3 3 6-6" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="40" cy="260" r="9"/><circle cx="40" cy="292" r="9"/>
+  </g>
+</svg>
