@@ -298,9 +298,21 @@ strong { font-weight: 600; color: var(--ink); }
   border-radius: 50%;
   box-shadow: 4.4cqw 0 #ffbd44, 8.8cqw 0 #29c841;
 }
-.drag { display: grid; grid-template-columns: 1fr 14% 1fr; padding: 13% 3%; }
-.drag div > * { display: block; margin: 0 auto 2.5cqw; inline-size: 22cqw; block-size: 22cqw; }
-.drag > svg { align-self: center; margin-block-end: 6cqw; }
+.drag {
+  --icon-size: 22cqw;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14% minmax(0, 1fr);
+  padding: 13% 3%;
+}
+.drag div > * { display: block; margin: 0 auto 2.5cqw; inline-size: var(--icon-size); block-size: var(--icon-size); }
+/* Bound the arrow to the middle track. Its viewBox centers it at icon height, above the labels. */
+.drag > svg {
+  display: block;
+  align-self: start;
+  min-inline-size: 0;
+  inline-size: 100%;
+  block-size: var(--icon-size);
+}
 .choice {
   margin-block: 16px;
   background: var(--fill);
