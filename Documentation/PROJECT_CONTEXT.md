@@ -12,7 +12,9 @@ The [verified DMG](../VERIFICATION.md#distribution-and-clean-source-check) conta
 
 Make a four-screen desk from a host MacBook and up to three other displays, even with different owners and accounts. The host keeps its built-in screen, mouse and keyboard. Drag a different window to each independent virtual desktop. Never mirror or silently substitute a physical screen. Each paired receiver sees only its own desktop.
 
-The original trial used an Apple Silicon M2 host and an M1 MacBook Air browser. A Windows laptop is the intended second browser receiver. The browser path must remain available without installing anything on those laptops. Keep operation local, quick to pair and easy to stop. Aim for 60 fps per moving desktop, sharp text and minimal delay. Preserve the entire usable fullscreen area without stretching or cropping.
+The original trial used an M2 host and an M1 MacBook Air browser. A Windows laptop was the intended second browser receiver. Only the Mac app on Apple silicon with macOS 15 or later can host. A receiver can open the host’s local HTTP address on a trusted network without installing anything. The browser needs JavaScript, local network access and WebRTC with H.264 playback and direct UDP. Input stays on the host.
+
+Recommend current Chrome or Edge on Mac or Windows. Build 7 tests used synthetic video on one Mac. Windows dimensions were simulated. Linux, ChromeOS, Android phones and tablets, iPhone, iPad, Android TV and other smart TVs are unverified possibilities. Screen sizing, full screen and playback depend on the browser and hardware. Sharp text, low latency and 60 fps are design goals.
 
 ## What exists and what the evidence means
 
@@ -89,13 +91,17 @@ Use the [packaging instructions](../README.md#package-a-disk-image) and [local p
 
 The [build 7 release](https://github.com/arkaprovaz/OpenAirDisplay/releases/tag/v0.4-build7) uses the verified **OpenAirDisplay.dmg** as its only custom asset. Rebuilding could change the app signature and image digest. The [latest download](https://github.com/arkaprovaz/OpenAirDisplay/releases/latest/download/OpenAirDisplay.dmg) relies on keeping that filename across releases.
 
-Keep the [release notes](RELEASE_NOTES.md) and exact checksum together. Keep the site in `docs/` and these records in `Documentation/`. No project license has been selected.
+Keep the [release notes](RELEASE_NOTES.md) and exact checksum together. Keep the site in `docs/` and these records in `Documentation/`. OpenAirDisplay is free and open source. The [MIT license](../LICENSE) was added on `main` after the initial release, leaving the tag and DMG unchanged.
 
 ## Product website
 
 The [public site](https://arkaprovaz.github.io/OpenAirDisplay/) uses GitHub Pages with HTTPS, publishing `main` → `/docs` at the default project URL. The [entry page](../docs/index.html) uses relative paths. [Site styles](../docs/site.css), [demo styles](../docs/demo.css), [navigation and guide controls](../docs/site.js) and [local assets](../docs/assets/) ship directly with no build step. Keep `.nojekyll` in place. The website contains no analytics, third-party assets or live pairing service. Pairing still takes place on the host Mac via the separate [receiver](../Transport/web/).
 
-The interactive desk uses an original landscape and a sample Notes window. The [setup guide](https://arkaprovaz.github.io/OpenAirDisplay/#setup) uses local copies in both appearances. The illustrated receiver choice comes from the [approved D archive](../Design/Approved/README.md). Host, permission, passcode and connected views use [build 7 fixtures](../Tests/Views.swift) 3, 4, 2 and 6 with fictional data. The browser view shows the bundled page before pairing. The host has three remote slots. Keep the earlier two-slot designs in the archive. The install illustration shows how to drag the app into Applications. Finder controls the layout.
+The demo illustrates a masked code, a nearby device joining and a Notes window moving back and forth. The waiting and connected host views use [build 7 fixtures](../Tests/Views.swift) 5 and 6. Two synchronized views clip the window, shadow and pointer to the screens. The demo pauses offscreen, in a hidden tab or via the pause control. Reduced motion and script-free browsing show the connected state.
+
+The [setup guide](https://arkaprovaz.github.io/OpenAirDisplay/#setup) uses fixtures 3, 4, 1, 2 and 6 for the host, permission, Mac receiver, passcode and connected views. All use fictional data and the same mountain wallpaper in both appearances, including enlarged images. The browser view shows the bundled page before pairing. The host has three remote slots. Keep the older [approved D archive](../Design/Approved/README.md) intact. The installation illustration shows how to drag the app into Applications. Finder controls the actual layout.
+
+Open Graph and X summary tags in the initial HTML point to the [512-pixel app icon](../docs/assets/app-icon.png) from [the app’s icon renderer](../Host/Icon.swift). Keep the canonical, page and preview URLs absolute, including `/OpenAirDisplay/`. After deployment, check the HTML and PNG without cookies, JavaScript or redirects. Preview clients may cache past versions.
 
 For future releases, check the [latest DMG](https://github.com/arkaprovaz/OpenAirDisplay/releases/latest/download/OpenAirDisplay.dmg) against the published digest before updating version links, compatibility, signing and test claims. Review every file under `docs/` before publishing. The project records and README images in `Documentation/` are visible in the public repository but outside the site. Keep local captures, development tools, credentials and binaries out of Pages.
 

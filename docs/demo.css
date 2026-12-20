@@ -1,5 +1,6 @@
 /* All sizes inside the two-screen illustration scale with the desk. */
 .demo {
+  container-type: inline-size;
   inline-size: min(95%, 1230px);
   margin: clamp(44px, 4.1vw, 68px) auto 0;
 }
@@ -43,6 +44,7 @@
 }
 .desktop {
   position: relative;
+  contain: paint;
   aspect-ratio: 1.55;
   border-radius: .73cqw .73cqw .16cqw .16cqw;
   overflow: hidden;
@@ -144,10 +146,60 @@
   box-shadow: 0 .24cqw 1.24cqw #0055c72e, 0 0 0 .07cqw #0066cc1c;
   stroke-width: 2.25;
 }
+/* The unenhanced and reduced-motion views show a paired device. */
+.waiting, .pairing, .pair-card .check { display: none; }
+:is([data-stage="nearby"], [data-stage="connecting"]) .waiting { display: block; }
+:is([data-stage="nearby"], [data-stage="connecting"]) .connected { display: none; }
+[data-stage="nearby"] .signal { color: var(--caption); opacity: .65; }
+.pairing {
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  background: linear-gradient(#24366345, #11173e66), url("assets/ridgeline.webp") center / cover;
+}
+[data-stage]:not([data-stage="extended"]) .pairing { display: grid; }
+.pair-card {
+  display: grid;
+  justify-items: center;
+  gap: .85em;
+  padding: 1.3em 1.65em 1.55em;
+  font: 500 1.55cqw/1.15 system-ui, sans-serif;
+  letter-spacing: -.03em;
+  color: var(--ink);
+  background: var(--glass);
+  border-radius: 1.4em;
+  backdrop-filter: blur(1.2cqw) saturate(150%);
+  box-shadow: inset 0 0 0 .08em #ffffff47, 0 .75em 2em #14072947;
+}
+.pair-card .icon { width: 2.25em; height: 2.25em; color: var(--link); }
+.pair-card b { font-weight: 600; }
+.digits { display: flex; gap: .48em; }
+.digits i {
+  width: .78em;
+  height: .78em;
+  border-radius: 50%;
+  background: var(--line);
+}
+.digits i:nth-child(5) { margin-inline-start: .55em; }
+.digits .filled { background: var(--link); }
+[data-stage="paired"] .pair-card .lock { display: none; }
+[data-stage="paired"] .pair-card .check { display: block; }
+@container (max-width: 46rem) {
+  .pair-card { font-size: 2.1cqw; }
+}
+/* Both layers use the same two-screen coordinate system. Each desktop
+   clips its own slice, including the cursor and the window shadow. */
+.plane {
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+  pointer-events: none;
+}
+.display .plane { inset-inline: -100% 100%; }
 .note {
   position: absolute;
-  width: 18%;
-  inset: 22% auto auto 70%;
+  width: 43.5%;
+  inset: 22% auto auto 38%;
   filter: drop-shadow(0 .82cqw 1.35cqw #17052b80);
 }
 .note svg {
@@ -157,34 +209,48 @@
   left: 69%;
   filter: drop-shadow(0 .16cqw .14cqw #0005);
 }
-.on-mac .note { transform: translateX(-253%); }
-@media (prefers-reduced-motion: no-preference) {
-  .note { transition: transform .3s cubic-bezier(.4, 0, .2, 1); }
-}
 .demo figcaption {
   display: grid;
   grid-template-columns: 49% 2% 49%;
   align-items: center;
+  min-block-size: 44px;
   margin-block-start: 28px;
   color: var(--text);
   font-weight: 550;
   font-size: 1rem;
 }
+.demo figcaption span[aria-hidden] {
+  grid-row: 1;
+  padding-inline: 22px;
+  text-wrap: balance;
+}
 .demo figcaption span:first-child { grid-column: 1; }
-.demo figcaption span:nth-child(2) { grid-column: 3; }
-#move-note {
+.demo figcaption .device-label { grid-column: 3; }
+#playback {
   grid-area: 1 / 1 / 2 / 4;
   justify-self: center;
-  min-block-size: 44px;
-  font-size: .9375rem;
-  padding: 10px 18px;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--fill);
+  border-radius: 50%;
 }
+#playback:hover { background: var(--line); }
+#playback .play, #playback.paused .pause { display: none; }
+#playback.paused .play { display: block; }
 @media (max-width: 46em) {
   .demo { inline-size: 99%; }
-  .demo figcaption { font-size: .875rem; margin-block-start: 16px; }
-  #move-note { grid-row: 2; margin-block-start: 20px; }
 }
-.demo figcaption > span:not(.sr-only) { grid-row: 1; }
+@container (max-width: 46rem) {
+  .demo figcaption { font-size: .875rem; margin-block-start: 16px; }
+}
+@container (max-width: 27rem) {
+  .demo figcaption span:first-child { padding-inline-start: 4px; }
+  .demo figcaption .device-label { padding-inline-end: 4px; }
+}
 @media (min-width: 46.01em) and (max-height: 880px) {
   .demo { margin-block-start: 36px; inline-size: min(94%, 136vh); }
   .demo figcaption { margin-block-start: 20px; }

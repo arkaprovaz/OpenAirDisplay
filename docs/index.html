@@ -4,9 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Turn a nearby Mac or Windows laptop into an extra screen for your Mac. Download OpenAirDisplay and follow the illustrated setup guide.">
-  <title>OpenAirDisplay — Extend your Mac to another laptop</title>
+  <title>OpenAirDisplay — Extend your Mac to a nearby screen</title>
+  <meta name="description" content="Turn a nearby device with a compatible browser into an extra display for your Mac. Completely free and open source.">
   <link rel="canonical" href="https://arkaprovaz.github.io/OpenAirDisplay/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://arkaprovaz.github.io/OpenAirDisplay/">
+  <meta property="og:title" content="OpenAirDisplay — Extend your Mac to a nearby screen">
+  <meta property="og:description" content="Turn a nearby device with a compatible browser into an extra display for your Mac. Completely free and open source.">
+  <meta property="og:image" content="https://arkaprovaz.github.io/OpenAirDisplay/assets/app-icon.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="OpenAirDisplay icon with two overlapping screens on a blue background">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OpenAirDisplay — Extend your Mac to a nearby screen">
+  <meta name="twitter:description" content="Turn a nearby device with a compatible browser into an extra display for your Mac. Completely free and open source.">
+  <meta name="twitter:image" content="https://arkaprovaz.github.io/OpenAirDisplay/assets/app-icon.png">
+  <meta name="twitter:image:alt" content="OpenAirDisplay icon with two overlapping screens on a blue background">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="demo.css">
@@ -19,7 +34,6 @@
     <symbol viewBox="0 0 24 24" id="chevron"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol viewBox="0 0 24 24" id="wifi"><path d="M2 8q10-9 20 0M5.5 11.5q6.5-6 13 0m-9.8 3.6q3.3-3.1 6.6 0"/><circle fill="currentColor" stroke="none" cx="12" cy="18.6" r="1.55"/></symbol>
     <symbol viewBox="0 0 24 24" id="zoom"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
-    <symbol viewBox="0 0 24 24" id="move"><path d="M3 8h18l-4-4m4 12H3l4 4"/></symbol>
   </svg>
   <a class="skip" href="#main">Skip to content</a>
   <header>
@@ -40,21 +54,26 @@
     <section class="hero" aria-labelledby="title">
       <div class="wrap">
         <h1 id="title">Give your Mac <span>more room.</span></h1>
-        <p class="lead">Turn a nearby Mac or Windows laptop into an extra&nbsp;display. Add up to three independent screens over Wi-Fi.</p>
+        <p class="lead">Use a compatible browser on a nearby device to extend your Mac. Add up to three independent screens over Wi-Fi.</p>
         <div class="actions">
-          <a class="primary" href="https://github.com/arkaprovaz/OpenAirDisplay/releases/latest/download/OpenAirDisplay.dmg"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
-          <a class="secondary" href="#setup">Setup guide <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></a>
+          <a class="primary" href="https://github.com/arkaprovaz/OpenAirDisplay/releases/latest/download/OpenAirDisplay.dmg"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span>Download for Mac</span></a>
+          <a class="secondary" href="#setup"><span>Setup guide</span><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></a>
         </div>
+        <p class="license">Completely free and open source <span>·</span> <a href="https://github.com/arkaprovaz/OpenAirDisplay/blob/main/LICENSE">MIT license</a></p>
         <p class="compat">Apple silicon <span>·</span> macOS 15 or later <span>·</span> <a href="https://github.com/arkaprovaz/OpenAirDisplay/releases/tag/v0.4-build7">v0.4, build 7</a></p>
       </div>
-      <figure id="how" class="demo" aria-label="Interactive example of an extended desktop">
+      <figure id="how" class="demo" aria-label="How an extended desktop works">
         <div class="desk" aria-hidden="true">
           <div class="laptop host">
             <div class="lid">
               <div class="desktop">
                 <div class="bar"><b>OpenAirDisplay</b>　 File　 Edit　 Window　 Help<span>Mon 9:41 AM</span></div>
                 <div class="window">
-                  <picture>
+                  <picture class="waiting">
+                    <source media="(prefers-color-scheme: dark)" srcset="assets/waiting-dark.webp">
+                    <img src="assets/waiting-light.webp" alt="" width="1040" height="1048" fetchpriority="high">
+                  </picture>
+                  <picture class="connected">
                     <source media="(prefers-color-scheme: dark)" srcset="assets/connected-dark.webp">
                     <img src="assets/connected-light.webp" alt="" width="1040" height="1048" fetchpriority="high">
                   </picture>
@@ -69,43 +88,60 @@
             <div class="lid">
               <div class="desktop">
                 <div class="bar"><b>Notes</b>　 File　 Edit　 View　 Window　 Help<span>Mon 9:41 AM</span></div>
+                <div class="pairing">
+                  <div class="pair-card">
+                    <svg class="icon" viewBox="0 0 24 24">
+                      <g class="lock"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></g>
+                      <g class="check"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></g>
+                    </svg>
+                    <b>Pairing code</b>
+                    <div class="digits"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                </div>
+                <div class="plane">
+                  <div class="note">
+                    <img src="assets/note.svg" width="400" height="329" alt="">
+                    <svg viewBox="0 0 26 34"><path d="M3 2v26l6-6 5 10 5-3-5-10 9-1Z" fill="#111" stroke="#fff" stroke-linejoin="round" stroke-width="2"/></svg>
+                  </div>
+                </div>
               </div>
             </div>
             <div class="base"></div>
           </div>
-          <div class="note">
-            <img src="assets/note.svg" width="400" height="329" alt="">
-            <svg viewBox="0 0 26 34"><path d="M3 2v26l6-6 5 10 5-3-5-10 9-1Z" fill="#111" stroke="#fff" stroke-linejoin="round" stroke-width="2"/></svg>
-          </div>
         </div>
         <figcaption>
-          <span>Host Mac</span>
-          <span>Extended display</span>
-          <button type="button" id="move-note" hidden><svg aria-hidden="true" class="icon"><use href="#move"/></svg>Move Window</button>
-          <span class="sr-only" role="status">The Mac runs OpenAirDisplay. A Notes window is on the extended display.</span>
+          <span aria-hidden="true">Host Mac</span>
+          <span class="device-label" aria-hidden="true">Extended display</span>
+          <button type="button" id="playback" aria-label="Pause demo" title="Pause demo" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path class="pause" d="M8 5v14M16 5v14" stroke-width="4"/>
+              <path class="play" d="M6 4v16l14-8Z" fill="currentColor"/>
+            </svg>
+          </button>
+          <span class="sr-only">A nearby device pairs with the Mac using an eight-digit code. The Mac moves a Notes window onto the new display and back.</span>
         </figcaption>
       </figure>
     </section>
     <section class="explain wrap" aria-labelledby="explain-title">
       <h2 id="explain-title">One Mac runs it all.</h2>
-      <p class="lead">Write on your Mac and keep reference material open on the laptop beside it. Drag a window across the edge and keep typing with the same keyboard.</p>
+      <p class="lead">Write on your Mac and keep your research open on a tablet beside it. Drag a window across the edge and keep typing with the same keyboard.</p>
       <div class="roles">
         <div>
           <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4.5" y="5" width="23" height="18" rx="2.5"/><path d="M2 26h28M12 18l8-8m-6 0h6v6"/></svg>
           <h3>The host creates the screen</h3>
-          <p>Install OpenAirDisplay on the Mac you work on. The app adds a virtual display to macOS and streams that desktop and its pointer. This gives you extra space instead of mirroring your main screen.</p>
+          <p>Only a Mac with Apple silicon and macOS 15 or later can host. OpenAirDisplay creates a separate desktop for each screen. You control all of them with your Mac’s keyboard and pointer.</p>
         </div>
         <div>
           <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="18" rx="2.5"/><path d="M16 23v5m-6 0h12"/></svg>
           <h3>The receiver shows it</h3>
-          <p>Use the same app on a second compatible Mac, or open Chrome or Edge on a Mac or Windows laptop. A browser can show the display without installing anything or signing in.</p>
+          <p>A compatible browser can show that desktop on a computer, phone, tablet or TV without an app or account. A second compatible Mac can also use the app. <a href="#compatibility">Check your device</a></p>
         </div>
       </div>
     </section>
     <section id="setup" aria-labelledby="guide-title">
       <div class="wrap">
         <h2 id="guide-title">Set up your first display.</h2>
-        <p class="intro">Start with both computers awake on the same trusted private Wi-Fi. Pairing uses unencrypted HTTP, so avoid public networks.</p>
+        <p class="intro">Connect both devices to the same trusted private Wi-Fi and keep them awake. Pairing uses unencrypted HTTP, so avoid public networks.</p>
         <ol class="steps">
           <li id="install">
             <h3>Install on your main Mac</h3>
@@ -177,9 +213,9 @@
             </div>
           </li>
           <li id="receiver">
-            <h3>Connect the other laptop</h3>
+            <h3>Connect the other device</h3>
             <div class="instructions">
-              <p>Keep the host running. On the other laptop, use the Mac app or a browser. Either way, you can skip recording permission.</p>
+              <p>Leave the host running. On the other device, use the Mac app or a <a href="#compatibility">compatible browser</a>. Receivers need no recording permission.</p>
               <div class="choice" role="group" aria-label="Receiver instructions" hidden>
                 <button type="button" aria-pressed="true" aria-controls="native">Mac app</button>
                 <button type="button" aria-pressed="false" aria-controls="web">Browser</button>
@@ -188,16 +224,17 @@
                 <p><strong>On a compatible Mac</strong>, install the same app. Choose <strong>Use as Display</strong> and select the matching entry under <strong>Nearby Hosts</strong>.</p>
                 <p>If it doesn’t appear, enter the numeric IP from the host, or paste the full host address. Choose <strong>Continue</strong>.</p>
                 <figure>
-                  <picture>
+                  <picture class="fixture">
                     <source media="(prefers-color-scheme: dark)" srcset="assets/receiver-dark.webp">
-                    <img loading="lazy" src="assets/receiver-light.webp" width="1312" height="1256" alt="Use as Display selected with a Host IP Address field and a list of nearby hosts.">
+                    <img loading="lazy" src="assets/receiver-light.webp" width="1040" height="1048" alt="OpenAirDisplay with Use as Display selected, a Host IP Address field and two sample Macs under Nearby Hosts.">
                   </picture>
-                  <figcaption>Earlier design illustration with fictional devices. Use the address shown on your host.</figcaption>
+                  <figcaption>Build 7 Mac receiver with sample hosts. Match the address shown on your Mac.</figcaption>
                 </figure>
               </div>
               <div id="web">
-                <p><strong>On Windows or Mac</strong>, open a current Chrome or Edge window. You can skip installing the app on this laptop.</p>
-                <p>Type the full <strong>Host address</strong> shown on your Mac into the address bar, including <code>http://</code> and <code>:8787</code>. Press Enter. The pairing page comes from your Mac.</p>
+                <p>Open a browser on the receiving device. We recommend current Chrome or Edge on Mac or Windows. No app installation is needed.</p>
+                <p>Enter the full <strong>Host address</strong> shown on your Mac, including <code>http://</code> and port <code>:8787</code>. Allow local network access if prompted. Keep the tab open.</p>
+                <p>This website provides downloads and instructions. Your Mac serves the pairing page directly.</p>
                 <figure>
                   <picture class="fixture">
                     <source media="(prefers-color-scheme: dark)" srcset="assets/browser-dark.png">
@@ -226,8 +263,8 @@
           <li id="arrange">
             <h3>Arrange your screens</h3>
             <div class="instructions">
-              <p>Choose <strong>Full Screen</strong> on the receiver so the picture fits. In a browser, you can also double-click the video.</p>
-              <p>On the host, select <strong>Arrange Displays…</strong> to open <a href="https://support.apple.com/guide/mac-help/mh40768/mac">Displays settings</a>. Set Open Air 1 to extend the desktop. In Arrange, drag its rectangle to match the laptop’s position on your desk.</p>
+              <p>Choose <strong>Full Screen</strong> if available. Some browsers keep the video inside the page, especially on phones and TVs.</p>
+              <p>On the host, select <strong>Arrange Displays…</strong> to open <a href="https://support.apple.com/guide/mac-help/mh40768/mac">Displays settings</a>. Set Open Air 1 to extend the desktop. In Arrange, drag its rectangle to match the device’s position on your desk.</p>
               <p>Try dragging a non-sensitive window across that edge with the host’s pointer. Repeat the connection and pairing steps for Open Air 2 and 3.</p>
               <figure>
                 <picture class="fixture">
@@ -244,6 +281,13 @@
     <section class="help wrap" id="faq" aria-labelledby="help-title">
       <h2 id="help-title">Questions and fixes.</h2>
       <h3>Installing and connecting</h3>
+      <details id="compatibility">
+        <summary>Which devices can I use as a display?</summary>
+        <p><strong>Start with a Mac or Windows PC</strong> running a current version of Chrome or Edge. Build 7 was <a href="#limits">tested on one Mac</a> with a simulated Windows screen size. A Mac with Apple silicon and macOS 15 or later can also use the native app. Only that app can host.</p>
+        <p><strong>Other devices may work</strong> with a compatible browser. These include Linux computers, Chromebooks (ChromeOS), Android phones and tablets, iPhone and iPad, Android TV and other smart TVs. These options are unverified. TV browsers also need a way to enter the code.</p>
+        <p>The browser needs JavaScript, access to the Mac on your local network and WebRTC with H.264 video playback on a local HTTP page. The pairing page can load even if the device can’t play the stream. Full screen depends on the browser and device.</p>
+        <p>Use the host Mac’s keyboard and mouse. A receiver’s touchscreen, mouse or keyboard can’t control the Mac. <a href="#web">Connect through a browser</a></p>
+      </details>
       <details id="safety">
         <summary>What if macOS blocks the app?</summary>
         <p>Build 7 is a prototype. Its app has a local ad hoc signature, and the disk image is unsigned. There’s no Developer ID signature or Apple notarization. Gatekeeper may block the first launch.</p>
@@ -257,7 +301,7 @@
       </details>
       <details id="network">
         <summary>The host doesn’t appear or the page won’t load</summary>
-        <p>Make sure the Mac is awake and shows <strong>Hosting on Wi-Fi</strong>. Put both computers on the same private network and check Local Network access in Privacy &amp; Security. Guest Wi-Fi and some VPNs prevent nearby devices from reaching each other.</p>
+        <p>Make sure the Mac is awake and shows <strong>Hosting on Wi-Fi</strong>. Put both devices on the same private network and check Local Network access in Privacy &amp; Security on the Mac. Guest Wi-Fi and some VPNs prevent nearby devices from reaching each other.</p>
         <p>Use the current address from the host. Try manual entry in the Mac app. In a browser, include <code>http://</code> and the port <code>:8787</code>. Allow incoming connections for OpenAirDisplay if prompted and keep the firewall enabled.</p>
       </details>
       <details>
@@ -267,7 +311,8 @@
       <details>
         <summary>The picture is missing, blurry or slow</summary>
         <p>Check the host’s <a href="#permissions">recording permission</a> and make sure each display is extended. A browser needs to allow WebRTC video over a local HTTP page and a direct UDP connection. Try a current Chrome or Edge window.</p>
-        <p>Set browser zoom to 100% and choose <strong>Full Screen</strong> again. Try moving closer to the same 5 GHz or 6 GHz access point. A busy network, more displays and higher resolutions can all affect playback.</p>
+        <p>Set browser zoom to 100% and try <strong>Full Screen</strong> if available. The browser must report at least 320 pixels on each side. The longer side can be at most four times the shorter one. Large screens may receive a lower resolution.</p>
+        <p>Try moving closer to the same 5 GHz or 6 GHz access point. A busy network, more displays and higher resolutions can all affect playback.</p>
       </details>
       <h3>Using your displays</h3>
       <details id="controls">
@@ -277,7 +322,7 @@
       </details>
       <details id="stop">
         <summary>How do I disconnect one screen or stop everything?</summary>
-        <p>On the receiver, press <strong>Esc</strong> to leave full screen. Choose <strong>Leave</strong> in the Mac viewer or <strong>Disconnect</strong> in the browser.</p>
+        <p>Exit full screen on the receiver using <strong>Esc</strong> or your device’s controls. Choose <strong>Leave</strong> in the Mac viewer or <strong>Disconnect</strong> in the browser.</p>
         <p>On the host, choose <strong>Disconnect</strong> beside the right display in the window or menu. Confirm with <strong>Yes</strong> to end only that session. The default <strong>No</strong> keeps it running.</p>
         <p>To end all sessions, choose <strong>Stop Hosting</strong> and confirm. Windows may move back to the Mac. Locking the host, putting it to sleep or losing the selected connection also ends streaming.</p>
       </details>
@@ -294,8 +339,8 @@
       </details>
       <details id="limits">
         <summary>What’s been tested in build 7?</summary>
-        <p>The app requires Apple silicon and macOS 15 or later. Windows can receive in a browser. There’s no native Windows app or Windows host. The Mac uses a private virtual display interface that may change with macOS updates.</p>
-        <p>Three simultaneous streams were tested with generated video on one Mac. Full desktop capture in this build, transfers to another Mac, physical Windows receivers and wired connections still need hands-on testing. Performance depends on your devices and network.</p>
+        <p>Build 7 ran three streams of generated video on one Mac using the native receiver and two Chromium sessions. The Windows screen size was simulated. An earlier test on a separate M1 Mac used version 0.2. Physical receivers, live desktop capture and wired connections still need hands-on testing in build 7.</p>
+        <p>Frame rate and resolution depend on the hardware, browser and network. The Mac uses a private virtual display interface that may change with macOS updates.</p>
         <p><a href="https://github.com/arkaprovaz/OpenAirDisplay/blob/v0.4-build7/VERIFICATION.md">Read the test results</a></p>
       </details>
     </section>
@@ -321,7 +366,7 @@
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
       </button>
     </form>
-    <img src="assets/icon.svg" alt="">
+    <div class="preview"></div>
   </dialog>
 </body>
 </html>

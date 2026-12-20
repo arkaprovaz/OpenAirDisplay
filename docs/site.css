@@ -90,7 +90,7 @@ header {
   box-shadow: 0 1px var(--line);
   padding-block-start: env(safe-area-inset-top);
 }
-nav, nav a, #links, .menu, .actions, .actions a, .primary, #move-note {
+nav, nav a, #links, .menu, .actions a, .primary {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -134,8 +134,22 @@ h1 { font-size: clamp(3rem, 6.05vw, 5.5rem); font-weight: 700; }
   letter-spacing: -.022em;
   text-wrap: balance;
 }
-.actions { gap: 12px; flex-wrap: wrap; margin-block-start: 32px; }
-.primary, .secondary, #move-note {
+.actions {
+  display: grid;
+  container-type: inline-size;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5em), 1fr));
+  grid-auto-rows: 1fr;
+  justify-items: center;
+  gap: 12px;
+  max-inline-size: 28em;
+  margin: 32px auto 0;
+}
+.actions a { inline-size: min(100%, 17em); }
+@container (max-width: 10.4rem) {
+  .actions a { flex-direction: column; }
+  .hero .actions a { padding-inline: 4px; }
+}
+.primary, .secondary {
   inline-size: fit-content;
   max-inline-size: 100%;
   gap: 9px;
@@ -152,11 +166,14 @@ h1 { font-size: clamp(3rem, 6.05vw, 5.5rem); font-weight: 700; }
   box-shadow: inset 0 1px 1px rgb(255 255 255 / .24), 0 3px 8px rgb(0 85 199 / .16);
 }
 .primary:hover { background: #0055c7; }
-.secondary, #move-note { background: var(--fill); color: var(--ink); }
+.secondary { background: var(--fill); color: var(--ink); }
 .secondary .icon { inline-size: 1em; stroke-width: 2.2; }
-.secondary:hover, #move-note:hover { background: var(--line); }
-.compat { margin-block-start: 16px; font-size: .9375rem; color: var(--caption); }
-.compat span { padding-inline: 3px; }
+.secondary:hover { background: var(--line); }
+.license, .compat { margin-block-start: 16px; font-size: .9375rem; color: var(--caption); }
+.license { color: var(--text); font-weight: 500; }
+.license + .compat { margin-block-start: 4px; }
+.license a { white-space: nowrap; }
+.license span, .compat span { padding-inline: 3px; }
 .compat a { color: inherit; text-decoration-color: var(--line); }
 .compat a:hover { color: var(--link); }
 @media (max-width: 46em) {
@@ -171,10 +188,7 @@ h1 { font-size: clamp(3rem, 6.05vw, 5.5rem); font-weight: 700; }
   .lead { max-inline-size: 23em; font-size: 1.125rem; }
   .actions { margin-block-start: 24px; gap: 8px; font-size: 1rem; }
   .actions a { padding-inline: 16px; min-block-size: 48px; gap: 6px; }
-  .compat { font-size: .8125rem; }
-}
-@media (max-width: 23.3em) {
-  .actions a { inline-size: min(100%, 15rem); }
+  .compat, .license { font-size: .8125rem; }
 }
 @media (max-height: 500px), (max-width: 20em) { header { position: relative; } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
@@ -256,9 +270,9 @@ strong { font-weight: 600; color: var(--ink); }
 .instructions p + p, details p + p { margin-block-start: 12px; }
 .steps figure { margin: 24px auto 0; max-inline-size: 480px; }
 .steps figcaption { text-align: center; margin: 16px auto 0; font-size: .9375rem; color: var(--caption); max-inline-size: 27em; }
-.steps picture, .install-art { border-radius: 24px; overflow: hidden; }
-.steps picture img { inline-size: 100%; }
-.steps .fixture, .install-art {
+.fixture, .install-art { border-radius: 24px; overflow: hidden; }
+.fixture img { inline-size: 100%; }
+.fixture, .install-art {
   padding: 9%;
   background: url("assets/ridgeline.webp") 62% center / cover;
 }
@@ -399,12 +413,11 @@ footer a:hover { text-decoration: underline; }
 }
 .enlarge .icon { inset-block-end: 8px; padding: 11px; }
 .enlarge:hover .icon, .close:hover { color: var(--link); background: var(--paper); }
-dialog { max-inline-size: 94vw; border: 0; padding: 0; background: transparent; overflow: visible; }
+dialog { inline-size: min(94vw, 84dvh, 1100px); max-inline-size: 94vw; border: 0; padding: 0; background: transparent; overflow: visible; }
 dialog::backdrop { background: rgb(0 0 0 / .75); }
-dialog img { max-inline-size: 94vw; max-block-size: 84dvh; border-radius: 20px; }
 .close { display: grid; place-items: center; inset-block-start: 8px; }
 @media (max-width: 46em) and (min-height: 550px) {
-  dialog img { max-block-size: 76dvh; }
+  dialog { inline-size: min(94vw, 76dvh); }
   .close { inset-block-start: -52px; inset-inline-end: 0; }
 }
 @media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {

@@ -13,13 +13,113 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const move = document.querySelector('#move-note');
-move.hidden = false;
-move.addEventListener('click', () => {
-  const home = document.querySelector('.desk').classList.toggle('on-mac');
-  document.querySelector('.demo [role="status"]').textContent =
-    home ? 'Notes moved to the host Mac.' : 'Notes moved to the extended display.';
-});
+function startDemo() {
+  const demo = document.querySelector('.demo');
+  const desk = demo.querySelector('.desk');
+  const display = desk.querySelector('.display .plane');
+  const host = display.cloneNode(true);
+  desk.querySelector('.host .desktop').append(host);
+  const label = demo.querySelector('.device-label');
+  const pairing = desk.querySelector('.pairing');
+  const dots = pairing.querySelectorAll('.digits i');
+  const wifi = desk.querySelector('.signal svg');
+  const playback = demo.querySelector('#playback');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  let paused = false;
+  let elapsed = 0;
+  let lastTime, frame, timer;
+
+  function move(position) {
+    // Both clips use one clock and a shallow arc across the logical desktop.
+    const x = position * position * (3 - 2 * position);
+    const transform = `translate(${14 + 86 * x}%, ${-4 * Math.sin(Math.PI * x)}%)`;
+    host.style.transform = display.style.transform = transform;
+  }
+
+  function show(stage) {
+    if (demo.dataset.stage === stage) return;
+    demo.dataset.stage = stage;
+    label.textContent = stage === 'nearby' ? 'Nearby device' :
+      stage === 'connecting' ? 'Connecting…' : 'Extended display';
+    if (stage === 'connecting') dots.forEach(dot => dot.classList.add('filled'));
+    if (stage === 'paired') pairing.querySelector('b').textContent = 'Connected';
+    if (stage !== 'connecting') wifi.style.transform = '';
+  }
+
+  // Pair once. Return the time until the next change so rests need no frames.
+  const firstMove = 4550;
+  const travel = 1550;
+  const leg = travel + 3350;
+  function paint() {
+    if (elapsed < 1650) {
+      show('nearby');
+      move(0);
+      const count = Math.max(0, Math.floor((elapsed - 500) / 130) + 1);
+      dots.forEach((dot, index) => dot.classList.toggle('filled', index < count));
+      return Math.min(1650, 500 + count * 130) - elapsed;
+    }
+    if (elapsed < 2800) {
+      show('connecting');
+      const pulse = Math.sin((elapsed - 1650) / 1150 * Math.PI);
+      wifi.style.transform = `scale(${1 + .18 * pulse})`;
+      return 0;
+    }
+    if (elapsed < 3900) {
+      show('paired');
+      pairing.style.opacity = Math.min(1, (3900 - elapsed) / 450);
+      return Math.max(0, 3450 - elapsed);
+    }
+
+    show('extended');
+    if (elapsed < firstMove) return firstMove - elapsed;
+    const time = elapsed - firstMove;
+    const offset = time % leg;
+    const progress = Math.min(1, offset / travel);
+    move(Math.floor(time / leg) % 2 ? 1 - progress : progress);
+    return progress === 1 ? leg - offset : 0;
+  }
+
+  function tick() {
+    const now = performance.now();
+    elapsed += now - lastTime;
+    lastTime = now;
+    const rest = paint();
+    if (rest) timer = setTimeout(() => { frame = requestAnimationFrame(tick); }, rest);
+    else frame = requestAnimationFrame(tick);
+  }
+
+  function sync() {
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    playback.hidden = reduced.matches;
+    if (reduced.matches) {
+      elapsed = firstMove + travel;
+      paint();
+      return;
+    }
+    if (paused || !visible || document.hidden) return;
+    lastTime = performance.now();
+    tick();
+  }
+
+  playback.addEventListener('click', () => {
+    paused = !paused;
+    playback.classList.toggle('paused', paused);
+    playback.title = paused ? 'Resume demo' : 'Pause demo';
+    playback.setAttribute('aria-label', playback.title);
+    sync();
+  });
+  reduced.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .3;
+    sync();
+  }, {threshold: .3}).observe(desk);
+  paint();
+  sync();
+}
+startDemo();
 
 // Keep every instruction and caption in the HTML for readers without scripts.
 const guide = document.querySelector('.steps');
@@ -98,9 +198,9 @@ if (typeof viewer.showModal === 'function') {
     enlarge.append(picture);
     enlarge.insertAdjacentHTML('beforeend', '<svg class="icon" aria-hidden="true"><use href="#zoom"/></svg>');
     enlarge.addEventListener('click', () => {
-      const image = viewer.querySelector('img');
-      image.src = source.currentSrc;
-      image.alt = source.alt;
+      const preview = picture.cloneNode(true);
+      preview.querySelector('img').loading = 'eager';
+      viewer.querySelector('.preview').replaceChildren(preview);
       viewer.showModal();
     });
   }
