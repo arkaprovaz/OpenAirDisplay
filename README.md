@@ -5,29 +5,33 @@
 <h1 align="center">OpenAirDisplay</h1>
 
 <p align="center">
-  <strong>Turn up to three spare laptops into extra displays for your Mac.</strong>
+  <strong>Use a compatible browser on a nearby device to extend your Mac’s desktop.</strong><br />
+  OpenAirDisplay is <strong>completely free and open source</strong>.
 </p>
 
 <p align="center">
   <img src="Documentation/Images/macos.svg" alt="macOS 15 or later on Apple silicon" />
   <a href="https://github.com/arkaprovaz/OpenAirDisplay/releases/tag/v0.4-build7"><img src="Documentation/Images/release.svg" alt="Version 0.4, Build 7" /></a>
   <img src="Documentation/Images/download.svg" alt="Build 7 DMG size, 6.4 MiB" />
+  <img src="https://img.shields.io/badge/price-100%25%20Free-brightgreen" alt="100% free" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT License" /></a>
 </p>
 
 <p align="center">
   <a href="https://arkaprovaz.github.io/OpenAirDisplay/"><strong>Website</strong></a> ·
   <a href="https://github.com/arkaprovaz/OpenAirDisplay/releases/latest/download/OpenAirDisplay.dmg"><strong>Download DMG</strong></a> ·
   <a href="Documentation/TRY_ON_ANOTHER_MAC.md"><strong>Setup Guide</strong></a> ·
-  <a href="https://github.com/arkaprovaz/OpenAirDisplay/releases/latest"><strong>Release Notes</strong></a>
+  <a href="https://github.com/arkaprovaz/OpenAirDisplay/releases/latest"><strong>Release Notes</strong></a> ·
+  <a href="https://github.com/arkaprovaz/OpenAirDisplay/tree/main"><strong>Source Code</strong></a>
 </p>
 
 ---
 
 ## Why OpenAirDisplay?
 
-Keep your editor on your Mac, drag a browser preview onto a spare laptop and put your notes on another. Each screen gets its own part of the desktop. Your Mac’s keyboard and pointer work across all of them.
+Keep your editor on your Mac, drag a preview onto a spare computer and put your notes on a tablet. OpenAirDisplay adds up to **three independent screens**. You control all of them with the Mac’s keyboard and pointer.
 
-Run **OpenAirDisplay** on the host Mac. The other computers can join through the Mac app or a browser on the same **trusted local network**. You don’t need a shared Apple account, a cloud service or a browser extension.
+Only an **Apple silicon Mac running macOS 15 or later** can host. On a nearby device, join the same **trusted private network** and open the Mac’s local address in a [compatible browser](#receiver-compatibility). No receiver app, extension, shared Apple account or cloud service is required.
 
 ## How It Looks
 
@@ -42,7 +46,7 @@ These previews use the Build 7 interface with sample devices and masked codes.
 
 ### Pair a display
 
-Select a nearby Mac or enter its address. Type the **eight-digit passcode** shown on the host. If the host has **Require My Approval** turned on, compare the four-digit number on both screens before choosing **Allow**.
+In a browser, open the **Host address** shown on the Mac. In the Mac app, select a nearby host or enter its IP address. Type the host’s **eight-digit passcode**. If **Require My Approval** is on, compare the four-digit number on both screens before choosing **Allow** on the host.
 
 <p align="center">
   <img src="Documentation/Images/pairing.png" width="840" alt="The receiver’s empty eight-digit passcode form beside the host’s optional approval prompt with Deny and Allow buttons" />
@@ -70,8 +74,8 @@ Choose **Arrange Displays…** on the host and match the layout to your desk. Ea
 | Feature | What you can do |
 | --- | --- |
 | **Independent desktops** | Keep the Mac’s own screen and add up to three more. Even two browser windows on one computer can hold different desktops. |
-| **Mac or browser receiver** | Find a nearby host in the Mac app, or open the host’s address in Chrome or Edge on a laptop where you can’t install an app. |
-| **Automatic sizing** | Go full screen and each desktop adjusts to its available space and pixel density. No manual resolution selection is needed. |
+| **Mac or browser receiver** | Find a nearby host in the Mac app, or use a compatible browser on a computer, phone, tablet or TV. |
+| **Automatic sizing** | Each desktop adjusts to the screen size and pixel density the receiver reports. No manual resolution selection is needed. |
 | **Optional approval** | Review each new connection on the host. Turning approval on keeps existing displays connected. |
 | **Menu bar controls** | Minimize the app while streaming. The displays icon keeps the address, pairing controls and disconnect actions within reach. |
 | **Connection choice** | Start with Wi-Fi. [Thunderbolt Bridge](#switch-to-thunderbolt) is also available for compatible machines and still needs physical cable testing. |
@@ -82,7 +86,7 @@ Choose **Arrange Displays…** on the host and match the layout to your desk. Ea
 | --- | --- |
 | Open settings | Click the gear or press **⌘,** on the Mac. |
 | Tuck away the controls | Press **⌘M** while hosting or receiving. Use **Show OpenAirDisplay** in the menu bar to bring them back. |
-| Fill a screen | Choose **Full Screen**. In a browser you can also double-click the video. Press **Esc** to leave full screen. |
+| Fill a screen | Choose **Full Screen** where supported. On a desktop browser you can also double-click the video. Press **Esc** to exit. |
 | Move windows between screens | On the host, choose **Arrange Displays…**, then drag windows across the matching edges. |
 | Remove one display | Choose **Disconnect** for that display and confirm **Yes**. **Return** and **Esc** keep it connected. |
 | End the session | Choose **Stop Hosting** and confirm. Windows may move back to your Mac. |
@@ -91,7 +95,20 @@ Choose **Arrange Displays…** on the host and match the layout to your desk. Ea
 
 ## Getting Started
 
-The Mac app requires **Apple silicon and macOS 15 or later**. A browser receiver needs a current browser with WebRTC and H.264 playback. If you’re joining in a browser, skip the installation and [connect to the host](#try-it-now).
+Install the app on the **host Mac**. If you’re using a browser on the other device, skip the download there and [connect to the host](#try-it-now).
+
+### Receiver compatibility
+
+The browser needs **JavaScript**, **WebRTC with H.264 video playback** and local network access to the Mac. The pairing page can load even when video won’t play. Streaming also needs a direct UDP connection between the devices.
+
+| Device | What to try |
+| --- | --- |
+| **Mac or Windows PC** | Start with a current version of Chrome or Edge. The native Mac receiver requires Apple silicon and macOS 15 or later. |
+| **Linux PC or Chromebook (ChromeOS)** | Try a current browser with H.264 enabled for WebRTC. Codec support can vary by browser build. |
+| **Android phone or tablet, iPhone or iPad** | Try the local address in an up-to-date browser. Allow local network access and video playback if prompted. Full screen may be unavailable. |
+| **Android TV or other smart TV** | A TV browser may work if it meets the same requirements and lets you enter the code. Support depends on the model and browser. |
+
+**What’s been tested?** [Build 7 tests](VERIFICATION.md#three-simultaneous-sessions-in-build-7) used synthetic video in two Chromium sessions and the native receiver on one M2 Mac. Windows screen sizes were simulated. The [separate M1 Mac browser trial](VERIFICATION.md#separate-hands-on-report) used version 0.2. Physical Windows, Linux, ChromeOS, mobile and TV receivers remain unverified.
 
 ### Install the Mac app
 
@@ -107,8 +124,10 @@ The Mac app requires **Apple silicon and macOS 15 or later**. A browser receiver
 
 1. **On the host Mac**, join a trusted private Wi-Fi network and keep the Mac awake. Choose **Host on This Mac**, then **Start Hosting**. To review each join, first enable **Settings → Require My Approval**. It starts off.
 2. **Grant the host permission** under **System Settings → Privacy & Security → [Screen & System Audio Recording](https://support.apple.com/guide/mac-help/control-access-screen-system-audio-recording-mchld6aa7d23/mac)**. Enable OpenAirDisplay, quit and reopen it if asked, then start hosting again. Allow incoming connections if prompted. Receivers don’t need recording access.
-3. **On the other computer**, join the same network. In the Mac app, choose **Use as Display** and pick a nearby host or enter its IP and choose **Continue**. In a browser, open the full address on the host, including `http://` and the port. Reload any previously open receiver tab.
-4. **Enter the current passcode**, choose **Connect** and complete the optional approval step. Choose **Full Screen**. Use a fresh code for each additional display.
+3. **On the receiving device**, join the same private network.
+   - **Browser** — Open the exact **Host address** shown on your Mac, including `http://` and port `8787` (for example, `http://192.168.1.10:8787`). Pair on that local page. The [public website](https://arkaprovaz.github.io/OpenAirDisplay/) is for instructions and downloads only.
+   - **Mac app** — Choose **Use as Display**, then select a nearby host or enter its IP and choose **Continue**.
+4. **Enter the current passcode**, choose **Connect** and complete the optional approval step. Use **Full Screen** if available. Each additional display needs a fresh code.
 5. **Back on the host**, open **Arrange Displays…** and set each new screen to **Extended Display** in [Displays settings](https://support.apple.com/guide/mac-help/displays-settings-on-mac-mh40768/mac). Try moving a non-sensitive window across the edge of the screen.
 
 <details>
@@ -135,7 +154,7 @@ Choose **Copy App Path** and **Open Settings…** in the app. In the recording l
 
 **Use only networks and receivers you trust.** Pairing and signaling travel over plain HTTP on TCP port 8787. Someone on the network could read a passcode or change the pairing page. WebRTC encrypts the video, but that protection does not cover the pairing page. Never expose the host to the public internet.
 
-Each receiver sees its own extended desktop, including any notifications or windows that appear there. Someone at that computer can record it. The host excludes the app’s own windows and sends video and the pointer only. The receiver cannot send keyboard or mouse input. The app requests no camera or microphone access.
+Each receiver sees its own extended desktop, including any notifications or windows that appear there. Someone using that device can record it. The host excludes the app’s own windows and sends video and the pointer only. **Receivers cannot control the Mac by keyboard, mouse or touch.** The app requests no camera or microphone access.
 
 <details>
 <summary><strong>How the local connection works</strong></summary>
@@ -156,7 +175,7 @@ Wi-Fi is the default. A compatible Thunderbolt Bridge can carry pairing and vide
 1. Keep Wi-Fi connected for internet. Use a Thunderbolt data cable from the host to the other Mac. For a second wired receiver use the other port and a compatible computer and cable. All display slots use the same selected network. There is no mixed Wi-Fi and cable mode.
 2. Watch the connection row in the Mac app. The host checks the Thunderbolt Bridge’s link and IPv4 address about once a second. A cable may be detected before an address is assigned. **Use Thunderbolt** appears when the host side is ready. This does not guarantee the far end supports networking. The app never changes your Mac’s network settings or switches automatically.
 3. Select **Use Thunderbolt**. Before hosting, this simply selects the link. While hosting, review the warning and choose **Switch Connection** only when ready. A successful switch disconnects all paired displays and can move windows back to the Mac. If opening the new listener fails, the existing host stays up. **Use Wi-Fi** switches back the same way.
-4. Choose **Start Hosting** if needed. On each laptop use the new numeric address from the host. Use a fresh code for each one, then **Full Screen**. The Wi-Fi URL cannot join the wired session. If the selected interface, subnet or address disappears, hosting stops. Reconnect or select another ready link and start again. If one peer disconnects while the bridge remains active at the same address, others can continue.
+4. Choose **Start Hosting** if needed. On each wired receiver use the new numeric address from the host and a fresh code. The Wi-Fi URL cannot join the wired session. If the selected interface, subnet or address disappears, hosting stops. Reconnect or select another ready link and start again. If one peer disconnects while the bridge remains active at the same address, others can continue.
 
 The host accepts a private IPv4 subnet or a valid self-assigned `169.254.x.x/16` on the Thunderbolt Bridge. Use matching subnets at both ends. If already configured, a private address takes precedence. The bridge subnet must be distinct from Wi-Fi. Check **System Settings → Network → Thunderbolt Bridge** on the Macs if the link never becomes ready. See [Apple’s Thunderbolt networking guide](https://support.apple.com/en-ie/guide/mac-help/mchld53dd2f5/27/mac/27) and the [IPv4 link-local address specification](https://www.rfc-editor.org/rfc/rfc3927.html#section-2.1).
 
@@ -168,12 +187,13 @@ On Windows, look for a working Thunderbolt networking or USB4 network adapter an
 
 The native Mac player measures screen points and backing scale, then remeasures its unobstructed full-screen video area. Its window shows decoded dimensions, frame rate and decode time. It preserves aspect ratio and hides its controls in full screen.
 
-In a browser use **Full Screen** on the page or double-click the video. Browser window maximization alone can leave the controls visible. No resolution selection is needed.
+If your browser allows **Full Screen**, use the button on the page or double-click the video. Otherwise, keep watching in the browser window. Maximizing the window can leave the controls visible.
 
 <details>
 <summary><strong>Resolution changes, HiDPI limits and performance counters</strong></summary>
 
-- At pairing, the browser reports its screen size and device pixel ratio. In full screen it measures the actual video area after browser chrome, display cutouts and safe areas. It checks the device-pixel content box against the CSS dimensions times the device pixel ratio. A 1280 × 832 point MacBook can start at 2560 × 1664 and switch to 2560 × 1600 if only 800 points of height are available. Other receivers keep their own dimensions.
+- At pairing, the browser reports its screen size and device pixel ratio. [Build 7](Transport/size.go) requires at least 320 device pixels on each side. The longer side can be at most four times the shorter one.
+- In full screen the browser measures the actual video area after browser chrome, display cutouts and safe areas. It checks the device-pixel content box against the CSS dimensions times the device pixel ratio. A 1280 × 832 point MacBook can start at 2560 × 1664 and switch to 2560 × 1600 if only 800 points of height are available. Other receivers keep their own dimensions.
 - The host selects 2× HiDPI for sufficiently large, high-density monitors and 1× otherwise. It checks the actual macOS backing pixels before capture. The same virtual monitor and WebRTC session stay connected during a mode change. After a short settling interval, there may be a brief pause while the encoder restarts. macOS can reposition windows when the desktop itself changes size.
 - Leaving full screen retains the last mode. The whole desktop scales to fit the window, so the preview can have unused margins. Moving to a different monitor updates the stream if the browser reports a different screen or pixel density. Re-entering full screen remeasures the available area.
 - The browser can see the OS’s rendering surface. macOS display scaling, browser privacy settings or page zoom can make that differ from the physical panel grid. For best results use normal browser zoom. Full screen corrects the initial estimate using the actual viewport. A reserved menu bar or notch area stays outside the usable rectangle. The video preserves aspect ratio without cropping or stretching. H.264 pixel rounding may leave a thin edge.
@@ -185,7 +205,7 @@ Press **Esc** to see the current decoded dimensions and frame rate. When WebRTC 
 
 </details>
 
-## If a laptop can’t connect
+## If a device can’t connect
 
 <details>
 <summary><strong>Recording permission</strong></summary>
@@ -195,9 +215,11 @@ Check the exact installed copy. A DMG install normally goes to `/Applications/Op
 </details>
 
 <details>
-<summary><strong>No page</strong></summary>
+<summary><strong>The page won’t open or Connect does nothing</strong></summary>
 
-Check that hosting is running, use the address on the Mac, and verify that all machines can reach each other on the same IPv4 subnet. Check firewall and Local Network permissions. Avoid guest Wi-Fi, proxies and VPN routes that prevent direct local connections. Keep the firewall enabled.
+Check that hosting is running and use the current address on the Mac. Both devices must be able to reach each other on the same IPv4 subnet. Check firewall and Local Network permissions. Avoid guest Wi-Fi, proxies and VPN routes that prevent direct local connections. Keep the firewall enabled.
+
+If the form appears but won’t respond, enable JavaScript and try a current browser. The [browser receiver](Transport/web/view.js) uses `ResizeObserver`, `fetch` and `AbortSignal.timeout()`, which older built-in browsers may lack.
 
 </details>
 
@@ -211,14 +233,14 @@ Read the current code on the Mac. After five mistakes from one IP or ten total f
 <details>
 <summary><strong>Paired but no video</strong></summary>
 
-Check the message in the Mac app, Screen Recording permission and display mirroring. Use a browser that permits WebRTC video over a local HTTP page. The network and browser must allow direct UDP from the same address used for pairing. Some browser or VPN policies limit WebRTC to the default route. If the cable page loads but video fails, try another current browser. If needed, use **Use Wi-Fi** on the host and rejoin at the new address. There is no automatic fallback.
+Check the message in the Mac app, Screen Recording permission and display mirroring. The browser must allow WebRTC video on a local HTTP page and direct UDP from the same IP address used for pairing. Some browser or VPN policies limit WebRTC to the default route. Try another current browser and use a fresh code. If needed, choose **Use Wi-Fi** on the host and rejoin at the new address. There is no automatic fallback.
 
 </details>
 
 <details>
 <summary><strong>Slow or blurry video</strong></summary>
 
-Try the same 5 GHz or 6 GHz access point and bring the laptops closer. The non-fullscreen header shows the browser’s reported receive frame rate when available. Still desktops naturally produce fewer new frames. The size fallback handles video startup failures. There is no continuous bandwidth adaptation in this prototype.
+Try the same 5 GHz or 6 GHz access point and bring the devices closer to it. The header outside full screen shows the browser’s reported receive frame rate when available. Still desktops naturally produce fewer new frames. The size fallback handles video startup failures. There is no continuous bandwidth adaptation in this prototype.
 
 </details>
 
@@ -226,7 +248,7 @@ Try the same 5 GHz or 6 GHz access point and bring the laptops closer. The non-f
 
 ## Implementation and limits
 
-**Tested in Build 7.** One Mac ran a native receiver and two browser receivers at the same time with synthetic video. Tests with three separate computers, an M1 installation from the DMG and a physical Thunderbolt cable are still pending. See [verification results](VERIFICATION.md) for measurements and remaining hardware checks.
+**Performance varies by device and network.** Tests with three separate receivers, an M1 installation from the DMG and a physical Thunderbolt cable are still pending. See [verification results](VERIFICATION.md) for measurements and remaining hardware checks.
 
 - SwiftUI host, private CoreGraphics virtual displays, ScreenCaptureKit with the exact virtual display ID and VideoToolbox H.264 hardware encoding. The capture path checks that the screen is active, independent, non-built-in and has the expected vendor and serial number. There is no built-in-screen fallback.
 - The target is up to 60 fps per monitor with approximately 5–29 Mbps per stream depending on pixel count. The capture queue holds three buffers. VideoToolbox uses low-latency hardware encoding with no frame reordering. Where supported, the receiver requests a zero jitter-buffer target. The browser still chooses the effective delay. Latency, actual frame rate and legibility depend on content, the link, client codec support and display scaling.
@@ -314,3 +336,9 @@ See [local verification results](VERIFICATION.md) for measured performance and r
 | [Packaging](Scripts/package_dmg.py) | Local, verified drag-and-drop DMG creation. |
 | [Documentation](Documentation/) | [Project context](Documentation/PROJECT_CONTEXT.md), [checkpoints](Documentation/CHECKPOINTS.md) and the [transfer guide](Documentation/TRY_ON_ANOTHER_MAC.md). |
 | [Verification](VERIFICATION.md) | Measured results, test conditions, release digest and remaining hardware checks. |
+
+## License
+
+OpenAirDisplay is completely free and open source under the [MIT License](LICENSE). You can use, modify and distribute it, including commercially. Keep the copyright and license notice in all copies or substantial portions of the software.
+
+Third-party components retain their own licenses. The Mac app includes their notices in `OpenAirDisplay.app/Contents/Resources/ThirdPartyNotices.txt`.
