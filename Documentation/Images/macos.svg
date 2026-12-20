@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="179" height="22" viewBox="0 0 179 22" role="img" aria-label="macOS 15+ · Apple silicon">
+  <title>macOS 15+ · Apple silicon</title>
+  <clipPath id="outline"><rect width="179" height="22" rx="5"/></clipPath>
+  <g clip-path="url(#outline)">
+    <rect width="179" height="22" fill="#354052"/>
+    <rect x="53" width="126" height="22" fill="#0969da"/>
+  </g>
+  <g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" text-anchor="middle">
+    <text x="26.5" y="15">macOS</text>
+    <text x="116" y="15">15+ · Apple silicon</text>
+  </g>
+</svg>
